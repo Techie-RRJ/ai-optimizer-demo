@@ -399,7 +399,7 @@ function renderSw(){
   h+=`<div class="rl">Built-in tools</div>`+cols.map(c=>cell(c,c.m.tools)).join("");
   h+=`<div class="rl">Reasoning</div>`+cols.map(c=>cell(c,c.m.reason)).join("");
   h+=`<div class="rl">Data residency / hosting</div>`+cols.map(c=>cell(c,c.m.res)).join("");
-  h+=`<div class="rl">Gains and losses vs current</div>`+cols.map(c=>cell(c,c.m.id===cur.id?'<span class="note">current</span>':chips(c.d))).join("");
+  h+=`<div class="rl">Feature comparison (not cost)</div>`+cols.map(c=>cell(c,c.m.id===cur.id?'<span class="note">current</span>':chips(c.d))).join("");
   $("#swGrid").style.setProperty("--ncol",cols.length);$("#swGrid").innerHTML=h;
   document.querySelectorAll(".swsel").forEach(s=>s.onchange=e=>{swPick[e.target.dataset.p]=e.target.value;renderSw();});
 }

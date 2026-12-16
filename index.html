@@ -352,6 +352,19 @@ function diffs(a,b){ // chips for b relative to a
   if(b.tier!==a.tier&&b.tier!=="any")n.push("Tier change: "+a.tier+" → "+b.tier+" (re-run evals)");
   return{g,l,n};
 }
+const SEC={
+anthropic:["Low","Anthropic hosts it (US). Business data isn't used for training by default. Encrypted in transit and at rest. SOC 2 Type II, ISO 27001, ISO 42001."],
+openai:["Low","Microsoft hosts it in Azure, in the region you pick. OpenAI doesn't see your prompts. No training on your data. Encrypted. SOC 2, ISO 27001, HIPAA, FedRAMP High."],
+google:["Low","Google hosts it. Paid and Vertex AI use isn't used for training (free tier can be, so avoid it). Encrypted. SOC 2, ISO 27001, HIPAA."],
+nvidia:["Low","Amazon hosts it on AWS Bedrock in your region. NVIDIA never sees your prompts. No training on your data. Encrypted. AWS SOC 2, ISO 27001."],
+meta:["Low","Amazon hosts it on AWS Bedrock in your region. Meta never sees your prompts. No training on your data. Encrypted. AWS SOC 2, ISO 27001. Weaker built-in guardrails, so add a safety filter."],
+aws:["Low","Amazon's own model on AWS Bedrock, in your region. No training on your data. Encrypted. AWS SOC 2, ISO 27001, HIPAA."],
+mistral:["Medium","Mistral hosts it, mainly in the EU (France), so data leaves the US. GDPR-based. Confirm training opt-out and certifications in the contract."],
+xai:["Medium","xAI hosts it (US). Says business API data isn't used for training. SOC 2 Type II. Newer enterprise track record; confirm terms."],
+qwen:["High","Alibaba Cloud hosts it (Singapore for international). Parent company is subject to Chinese data laws. Many US companies and agencies restrict it."],
+open:["High","DeepSeek's own API stores data in China, and a DeepSeek database was found exposed in 2025. Many governments ban it on work devices."]};
+const SELF=["Depends on you","Runs on your own servers, so no data leaves the company. Your team owns all security, patching and compliance."];
+const secCell=m=>{const r=m.self?SELF:SEC[m.prov]||["Check","Not reviewed yet."];const k=r[0]==="Low"?"g":r[0]==="High"?"r":"y";return `<span class="chip ${k}" style="font-weight:800">${r[0]} risk</span><div style="font-size:.8rem;margin-top:3px">${r[1]}</div>`;};
 const chips=d=>d.g.map(x=>'<span class="chip g">+ '+x+'</span>').join("")+d.l.map(x=>'<span class="chip r">− '+x+'</span>').join("")+d.n.map(x=>'<span class="chip y">• '+x+'</span>').join("");
 
 // INVENTORY
@@ -399,6 +412,7 @@ function renderSw(){
   h+=`<div class="rl">Built-in tools</div>`+cols.map(c=>cell(c,c.m.tools)).join("");
   h+=`<div class="rl">Reasoning</div>`+cols.map(c=>cell(c,c.m.reason)).join("");
   h+=`<div class="rl">Data residency / hosting</div>`+cols.map(c=>cell(c,c.m.res)).join("");
+  h+=`<div class="rl"><span style="font-weight:800">Security risk</span><span class="tip" tabindex="0" data-tip="Plain-language summary of where data is hosted, whether it is used for training, encryption and certifications. Low = same protections as a major US cloud. Confirm in the contract before switching.">i</span></div>`+cols.map(c=>cell(c,secCell(c.m))).join("");
   h+=`<div class="rl">Feature comparison (not cost)</div>`+cols.map(c=>cell(c,c.m.id===cur.id?'<span class="note">current</span>':chips(c.d))).join("");
   $("#swGrid").style.setProperty("--ncol",cols.length);$("#swGrid").innerHTML=h;
   document.querySelectorAll(".swsel").forEach(s=>s.onchange=e=>{swPick[e.target.dataset.p]=e.target.value;renderSw();});

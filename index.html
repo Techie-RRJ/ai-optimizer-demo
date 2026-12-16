@@ -441,7 +441,7 @@ function computeFindings(){
   const F=[];
   const g=id=>WF.find(w=>w.id===id);
   let w=g("rag"),a=tca(M(w.model),w,curOpts(w)),b=tca(M("haiku55"),w,curOpts(w));
-  F.push({ic:"🔺",t:"Frontier model on a simple task",d:`${w.name} answers FAQ-style questions on <b>${M(w.model).name}</b>. Moving to <b>Claude Haiku 5.5</b> (same provider, same 1M context) cuts token cost; validate with evals.`,s:a.total-b.total,ba:[a.total,b.total],kind:"cost"});
+  F.push({ic:"🔺",t:"Move simple tasks off frontier models",d:`${w.name} answers FAQ-style questions on <b>${M(w.model).name}</b>. Moving to <b>Claude Haiku 5.5</b> (same provider, same 1M context) cuts token cost; validate with evals.`,s:a.total-b.total,ba:[a.total,b.total],kind:"cost"});
   w=g("cs");a=tca(M(w.model),w,curOpts(w));b=tca(M(w.model),w,{cache:true,cacheShare:w.cacheable,batch:false});
   {const pm=price(M(w.model)),inB=w.vol*w.tin*pm.in/1e6,inA=w.vol*w.tin*((1-w.cacheable/100)*pm.in+(w.cacheable/100)*pm.cached)/1e6;
   F.push({ic:"🧊",t:"Turn on prompt caching",d:`${w.name} resends the same ~${w.cacheable}% of every prompt (policies, tool definitions) without caching today. With caching on, that repeated input bills at ${usd(pm.cached,2)} instead of ${usd(pm.in,2)} per 1M tokens.<div style="margin-top:4px;color:var(--ink)"><b>Input token cost:</b> ${usd(inB)} → <b class="good">${usd(inA)}</b> / month</div>`,s:a.total-b.total,ba:[a.total,b.total],kind:"cost"});}

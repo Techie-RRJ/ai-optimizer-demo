@@ -539,7 +539,7 @@ function init(){
   $("#blankBtn").onclick=()=>setData([]);
   document.querySelectorAll(".reloadSample").forEach(b=>b.onclick=()=>setData(SAMPLE_WF));
   renderAll(true);
-  show((location.hash||"#read").slice(1));
+  show((location.hash||"#inv").slice(1));
 }
 function cols(view){ // models shown in current view
   if(view==="sw")return PROVS.map(p=>M(swPick[p.k]));
